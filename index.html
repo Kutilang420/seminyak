@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seminyak Wellness | Your Oasis of Calm in BSD</title>
+    <meta name="description" content="Experience Bali, Close to Home. Authentic reflexology and family spa in Pasar Modern BSD.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration for Soft Beige and Brown Tones -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beige: {
+                            DEFAULT: '#F5F2E9', // Soft beige main background
+                            dark: '#E8E4D9'
+                        },
+                        brown: {
+                            DEFAULT: '#4A3B32', // Elegant dark brown
+                            light: '#6E5C53'
+                        },
+                        cream: {
+                            DEFAULT: '#FCFAF5' // Light cream for buttons/cards
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: theme('colors.beige.DEFAULT');
+            color: theme('colors.brown.DEFAULT');
+        }
+        /* Custom image offset styling for in-set look */
+        .image-inset {
+            box-shadow: 15px 15px 0px 0px rgba(74, 59, 50, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brown selection:text-white">
+
+    <!-- Header / Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-500 bg-beige/90 backdrop-blur-md border-b border-brown/10" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+            <div class="flex justify-between items-center h-24">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="flex items-center gap-3">
+                        <img src="logo.png" alt="Seminyak Wellness Logo" class="h-10 md:h-12 w-auto object-contain">
+                        <span class="font-serif text-2xl md:text-3xl font-medium text-brown tracking-wide">
+                            Seminyak Wellness
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-10 items-center font-serif text-lg">
+                    <a href="#about" class="text-brown hover:text-brown-light transition-colors">About Us</a>
+                    <a href="#services" class="text-brown hover:text-brown-light transition-colors">Services</a>
+                    <a href="#location" class="text-brown hover:text-brown-light transition-colors">Location</a>
+                    <!-- Book Now Button (Updated) -->
+                    <a href="https://wa.me/6285217140123" target="_blank" rel="noopener noreferrer" class="bg-brown text-white px-7 py-2.5 rounded-full hover:bg-brown/85 transition-colors duration-300 text-base font-sans tracking-wide shadow-sm">
+                        Book Now
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brown focus:outline-none p-2">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-beige border-t border-brown/10 absolute w-full left-0 shadow-lg">
+            <div class="px-6 py-6 space-y-4 font-serif text-xl">
+                <a href="#about" class="block text-brown hover:text-brown-light">About Us</a>
+                <a href="#services" class="block text-brown hover:text-brown-light">Services</a>
+                <a href="#location" class="block text-brown hover:text-brown-light">Location</a>
+                <!-- Mobile Book Now Button -->
+                <a href="https://wa.me/6285217140123" target="_blank" class="block bg-brown text-white text-center py-3 rounded-lg hover:bg-brown/85 transition-colors duration-300 font-sans text-base tracking-wide mt-4 shadow-sm">
+                    Book Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative h-screen min-h-[600px] w-full flex items-center justify-center overflow-hidden">
+        <!-- Full-width Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="image_0.png" alt="Corridor with wavy mirror" class="w-full h-full object-cover object-center" onerror="this.src='https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=2070&auto=format&fit=crop'">
+            <!-- Subtle dark overlay to ensure text is readable -->
+            <div class="absolute inset-0 bg-black/20"></div>
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 w-full pt-20">
+            <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white font-medium drop-shadow-lg tracking-wide leading-tight">
+                Your Oasis of <br> Calm in BSD
+            </h1>
+        </div>
+    </section>
+
+    <!-- Main Section Below Hero -->
+    <section id="about" class="py-24 lg:py-32 bg-beige">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+            <div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+                
+                <!-- Left: Sub-Header & CTA -->
+                <div class="w-full lg:w-1/2 flex flex-col items-start">
+                    <h2 class="font-serif text-brown text-2xl md:text-3xl mb-4 italic">
+                        Calm in BSD
+                    </h2>
+                    <h3 class="font-serif text-brown text-4xl md:text-5xl lg:text-6xl leading-tight mb-10">
+                        Experience Bali,<br>Close to Home
+                    </h3>
+                    <p class="font-sans text-brown/80 text-lg mb-10 font-light max-w-md leading-relaxed">
+                        Step into our sanctuary of peace. We bring the authentic Balinese healing touch and relaxation right to your neighborhood. Clean, calm, and perfect for the whole family.
+                    </p>
+                    
+                    <!-- Round Button CTA -->
+                    <a href="#services" class="inline-flex items-center justify-center bg-cream border border-brown text-brown font-serif text-sm tracking-widest uppercase rounded-full px-10 py-4 hover:bg-brown hover:text-cream transition-all duration-300">
+                        Explore Our Services
+                    </a>
+                </div>
+
+                <!-- Right: In-set Feature Image -->
+                <div class="w-full lg:w-1/2 flex justify-center lg:justify-end mt-10 lg:mt-0">
+                    <div class="relative max-w-[400px] w-full">
+                        <!-- Thin white border (in-set style) -->
+                        <div class="border-[8px] border-white bg-white p-1 image-inset">
+                            <img src="image_1.png" alt="Reflexology Corner with Cactus" class="w-full h-[500px] object-cover" onerror="this.src='https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&w=1974&auto=format&fit=crop'">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-brown text-4xl mb-4">Our Treatments</h2>
+                <div class="h-px w-16 bg-brown mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-beige border border-brown/10 p-10 text-center hover:border-brown/40 transition-colors">
+                    <i data-lucide="footprints" class="w-8 h-8 text-brown mx-auto mb-6 stroke-1"></i>
+                    <h3 class="font-serif text-2xl text-brown mb-4">Reflexology</h3>
+                    <p class="font-sans text-brown/70 font-light mb-6 text-sm leading-relaxed">
+                        Focusing on acupressure points on the feet to improve blood circulation and relieve body tension.
+                    </p>
+                </div>
+                <!-- Service 2 -->
+                <div class="bg-brown text-cream p-10 text-center shadow-lg transform md:-translate-y-4">
+                    <i data-lucide="hand" class="w-8 h-8 text-cream mx-auto mb-6 stroke-1"></i>
+                    <h3 class="font-serif text-2xl mb-4">Body Massage</h3>
+                    <p class="font-sans text-cream/80 font-light mb-6 text-sm leading-relaxed">
+                        Authentic Balinese techniques using warm essential oils to provide complete physical and mental relaxation.
+                    </p>
+                </div>
+                <!-- Service 3 -->
+                <div class="bg-beige border border-brown/10 p-10 text-center hover:border-brown/40 transition-colors">
+                    <i data-lucide="sparkles" class="w-8 h-8 text-brown mx-auto mb-6 stroke-1"></i>
+                    <h3 class="font-serif text-2xl text-brown mb-4">Body Care</h3>
+                    <p class="font-sans text-brown/70 font-light mb-6 text-sm leading-relaxed">
+                        Traditional scrubs using natural ingredients to remove dead skin cells and brighten your skin.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-beige pt-20 pb-10 border-t border-brown/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 font-serif text-brown mb-16">
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-2xl font-medium mb-6">Contact Info</h4>
+                    <p class="text-lg mb-2">Ruko Pasar Modern BSD</p>
+                    <p class="text-lg">Tangerang Selatan, Banten 15310</p>
+                </div>
+                
+                <!-- Contact Email -->
+                <div>
+                    <h4 class="text-2xl font-medium mb-6">Contact Email</h4>
+                    <a href="mailto:hello@seminyakwellness.com" class="text-lg hover:text-brown-light transition-colors border-b border-brown/30 pb-1">
+                        hello@seminyakwellness.com
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer bar -->
+            <div class="pt-8 border-t border-brown/10 flex flex-col md:flex-row justify-between items-center text-sm font-sans text-brown/60">
+                <p>&copy; <span id="year"></span> Seminyak Wellness. All rights reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="https://wa.me/6285217140123" target="_blank" class="hover:text-brown transition-colors">WhatsApp</a>
+                    <a href="#" class="hover:text-brown transition-colors">Instagram</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-brown text-white p-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50 hover:bg-brown/85 transform hover:-translate-y-1" aria-label="Back to top">
+        <i data-lucide="arrow-up" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const menuIcon = btn.querySelector('i');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            if(menu.classList.contains('hidden')){
+                menuIcon.setAttribute('data-lucide', 'menu');
+            } else {
+                menuIcon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // Navbar blur and shadow on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-sm');
+                navbar.classList.replace('bg-beige/90', 'bg-beige/95');
+            } else {
+                navbar.classList.remove('shadow-sm');
+                navbar.classList.replace('bg-beige/95', 'bg-beige/90');
+            }
+        });
+
+        // Back to Top Button Logic
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                backToTopBtn.classList.add('opacity-100', 'pointer-events-auto');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
